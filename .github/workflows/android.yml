@@ -92,7 +92,7 @@ jobs:
           sed -i "s/targetSdkVersion = [0-9]*/targetSdkVersion = 36/" android/variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
 
-      - name: AdMob ve AD_ID izinlerini duzelt
+      - name: AdMob ve AD_ID iznini kaldir
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
@@ -120,6 +120,7 @@ jobs:
 
           perm = ET.Element("uses-permission")
           perm.set(name_attr, permission)
+          perm.set("{" + TOOLS + "}node", "remove")
           root.insert(0, perm)
 
           app = root.find("application")
@@ -141,7 +142,7 @@ jobs:
               for item in root.findall("uses-permission")
           ), "AD_ID permission missing"
 
-          print("AdMob App ID and AD_ID permission added.")
+          print("AdMob App ID configured; AD_ID removal marker added.")
           PY
 
           cat android/app/src/main/AndroidManifest.xml
@@ -191,8 +192,8 @@ jobs:
                   for item in manifest.findall("uses-permission")
               )
 
-              assert valid, f"AD_ID missing or restricted: {p}"
-              print(f"AD_ID verified: {p}")
+              assert not valid, f"AD_ID unexpectedly present: {p}"
+              print(f"AD_ID removal verified: {p}")
           PY
 
       - name: AAB imzala
