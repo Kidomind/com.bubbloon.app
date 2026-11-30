@@ -31,6 +31,6 @@ Aim. Shoot. Match. Pop!
 
 Download Flag Shooter - Bubble Pop and start your adventure today!
 
-Developed by AKSU STUDIO.
+Developed by KIVOO.
 
-© 2026 AKSU STUDIO. All rights reserved.
+© 2026 KIVOO. All rights reserved.
