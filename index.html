@@ -1093,7 +1093,7 @@ function tickLives(){const now=Date.now();if(lives>=MAX_LIVES){livesT=now;return
 const nextLifeMs=()=>lives>=MAX_LIVES?0:Math.max(0,LIFE_MS-(Date.now()-livesT));
 const fmtT=ms=>{const s=Math.ceil(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function loseLife(){tickLives();if(lives>=MAX_LIVES)livesT=Date.now();lives=Math.max(0,lives-1);saveLives();updateLivesUI()}
-function updateLivesUI(){const a=$('livesN'),b=$('homeLivesN'),c=$('homeLivesT'),tm=$('livesTimer');if(a)a.textContent=lives;if(b)b.textContent=lives;if(c)c.textContent=lives<MAX_LIVES?fmtT(nextLifeMs()):'';if(tm)tm.textContent=fmtT(nextLifeMs());
+function updateLivesUI(){const a=$('livesN'),b=$('homeLivesN'),c=$('homeLivesT'),tm=$('livesTimer');const put=(el,v)=>{v=String(v);if(el&&el.textContent!==v)el.textContent=v};put(a,lives);put(b,lives);put(c,lives<MAX_LIVES?fmtT(nextLifeMs()):'');if(tm)put(tm,fmtT(nextLifeMs()));
   if(lastLivesShown!==lives){lastLivesShown=lives;if($('panel').classList.contains('show')&&$('panelTitle').dataset.mode==='lives')updateLives()}}
 function continuePending(){const l=pendingLevel;pendingLevel=0;closePanel();if(l)startLevel(l)}
 function updateLives(){tickLives();const full=lives>=MAX_LIVES,can=lives>0,btn='display:block;width:100%;margin-top:10px;border:0;border-radius:16px;padding:10px 12px;font:800 15px \'Baloo 2\',system-ui,sans-serif;';
@@ -2291,7 +2291,10 @@ function anim(dt){
   
   bgb.forEach(b=>{b.y-=b.s*dt;b.p+=.02*dt;if(b.y<-30){b.y=H+30;b.x=Math.random()*W}});
 }
-function loop(t){if(document.hidden){last=t;requestAnimationFrame(loop);return}const dt=Math.min(2.5,(t-last)/16.67||1);last=t;const w0=performance.now();anim(dt);if(state==='play')step(dt);else{fall.forEach(f=>{if(f.w>0){f.w-=dt;return}f.vy+=.45*dt;f.y+=f.vy*dt});compact(fall,f=>f.y<H+30);parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=.035*dt});compact(parts,p=>p.l>0)}{const hs=$('homeScreen');if(!(hs&&!hs.classList.contains('hidden'))&&state!=='panel'){if((state==='won'||state==='over')&&!proj&&!fall.length&&!parts.length&&!pops.length&&!texts.length&&shake<=0&&flash<=0&&!imp){if(idleN<3){idleN++;draw()}}else{idleN=0;draw()}}}if(state==='play'&&++frameTick>40){perfSum+=performance.now()-w0;perfN++}requestAnimationFrame(loop)}
+let gameRAF=0, nextGameFrame=0;
+function queueGameFrame(){if(!gameRAF&&!document.hidden)gameRAF=requestAnimationFrame(loop)}
+function loop(t){gameRAF=0;if(document.hidden){last=0;return}if(homeVisible()||state==='panel'){last=t;queueGameFrame();return}if(t+0.5<nextGameFrame){queueGameFrame();return}nextGameFrame=Math.max(t-16.67,nextGameFrame)+16.67;const dt=Math.min(2.5,(t-last)/16.67||1);last=t;const w0=performance.now();anim(dt);if(state==='play')step(dt);else{flash=Math.max(0,flash-.03*dt);fall.forEach(f=>{if(f.w>0){f.w-=dt;return}f.vy+=.45*dt;f.y+=f.vy*dt});compact(fall,f=>f.y<H+30);parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=.035*dt});compact(parts,p=>p.l>0)}{const hs=$('homeScreen');if(!(hs&&!hs.classList.contains('hidden'))&&state!=='panel'){if((state==='won'||state==='over')&&!proj&&!fall.length&&!parts.length&&!pops.length&&!texts.length&&shake<=0&&flash<=0&&!imp){if(idleN<3){idleN++;draw()}}else{idleN=0;draw()}}}if(state==='play'&&++frameTick>40&&perfN<120){perfSum+=performance.now()-w0;perfN++}queueGameFrame()}
+document.addEventListener('visibilitychange',()=>{last=0;nextGameFrame=0;if(document.hidden){if(gameRAF)cancelAnimationFrame(gameRAF);gameRAF=0}else{queueGameFrame()}});
 
 function pt(e){const b=cvRect||(cvRect=cv.getBoundingClientRect());return{x:(e.clientX-b.left)*W/(b.width||1),y:(e.clientY-b.top)*H/(b.height||1)}}
 function setAim(e){const p=pt(e);let a=Math.atan2(p.y-SY,p.x-W/2);const lim=.2;if(a>-lim&&a<=Math.PI/2)a=p.x>W/2?-lim:-Math.PI+lim;if(a<-Math.PI+lim)a=-Math.PI+lim;if(a>-lim)a=-lim;aim=a}
@@ -2304,7 +2307,7 @@ cv.addEventListener('wheel',e=>{if(state==='map'){cam=Math.max(-.3,Math.min(9999
 cv.addEventListener('pointerup',e=>{if(md){const p=pt(e),m=md;md=null;if(m.mv<8)tapMap(p);return}if(!down)return;down=false;shoot();aim=null});
 cv.addEventListener('pointercancel',()=>{down=false;aim=null});
 addEventListener('keydown',e=>{if(state!=='play')return;const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){aim=Math.max(-Math.PI+.2,Math.min(-.2,(aim??-Math.PI/2)+(k==='ArrowLeft'?-.04:.04)));e.preventDefault()}else if(k===' '||k==='Enter'){if(aim==null)aim=-Math.PI/2;shoot();e.preventDefault()}else if((k==='x'||k==='X'||k==='ArrowDown')&&!proj&&!selectedPower){[cur,nxt]=[nxt,cur];play('click')}});
-applyLang();updateHome();$('homeScreen').classList.remove('hidden');$('ov').classList.add('hide');fit();requestAnimationFrame(t=>{last=t;loop(t)});
+applyLang();updateHome();$('homeScreen').classList.remove('hidden');$('ov').classList.add('hide');fit();queueGameFrame();
 </script>
 <script>
 /* ===== KIVOO ADS (banner / interstitial / rewarded / remove-ads) ===== */
@@ -2370,23 +2373,27 @@ window.AksuAds={showInterstitial,showRewarded,get noAds(){return noAds}};
 /* --- Banner: only while actively playing a level --- */
 const bn=document.createElement('div');bn.id='adBanner';bn.setAttribute('aria-hidden','true');document.body.appendChild(bn);
 let bannerWanted=null,bannerVisible=false,bannerRequest=0,bannerBusy=false;
+let bannerCreated=false,bannerRetryAt=0;
 bn.classList.add('off');
 async function syncNativeBanner(want,token){
-  if(!native)return;
-  if(bannerBusy)return;
+  if(!native||bannerBusy||(want&&Date.now()<bannerRetryAt))return;
   bannerBusy=true;
   try{
     await ready;
-    if(want){
-      await AM.showBanner({adId:ID.b,adSize:'BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.testMode});
-      bannerVisible=true;
-      if(token!==bannerRequest||noAds||state!=='play'){
-        await AM.hideBanner();bannerVisible=false;
+    if(want&&!bannerVisible){
+      if(bannerCreated){
+        try{await AM.resumeBanner()}
+        catch(e){bannerCreated=false;bannerVisible=false;try{await AM.removeBanner()}catch(_){}throw e}
+      }else{
+        await AM.showBanner({adId:ID.b,adSize:'BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.testMode});
+        bannerCreated=true;
       }
-    }else if(bannerVisible){
+      bannerVisible=true;
+    }else if(!want&&bannerVisible){
       await AM.hideBanner();bannerVisible=false;
     }
-  }catch(e){if(ADS.testMode)console.warn('Banner:',e)}
+    bannerRetryAt=0;
+  }catch(e){bannerRetryAt=Date.now()+60000;if(ADS.testMode)console.warn('Banner:',e)}
   finally{bannerBusy=false;if(token!==bannerRequest)syncNativeBanner(bannerWanted,bannerRequest)}
 }
 /* The 50px strip is reserved for the whole in-game session (play, result card, map) so the canvas area never changes size
@@ -2398,12 +2405,15 @@ function banner(){
   // Gameplay only; never on home, map, modal panels, or result cards.
   const show=want&&!adBusy&&!adWait&&!$('panel').classList.contains('show')&&$('res').classList.contains('hide')&&$('ov').classList.contains('hide');
   if(bannerSpace())fit();
-  if(show===bannerWanted)return;
+  if(show===bannerWanted){
+    if(native&&!bannerBusy&&show!==bannerVisible&&Date.now()>=bannerRetryAt)syncNativeBanner(show,bannerRequest);
+    return;
+  }
   bannerWanted=show;
   const token=++bannerRequest;
   syncNativeBanner(show,token);
 }
-setInterval(banner,250);try{new MutationObserver(()=>banner()).observe($('homeScreen'),{attributes:true,attributeFilter:['class']})}catch(e){}
+setInterval(banner,500);try{const observer=new MutationObserver(()=>banner());for(const id of ['homeScreen','res','ov','panel']){const el=$(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['class']})}}catch(e){}
 document.addEventListener('visibilitychange',banner);
 /* --- interstitial: yalnızca başarılı seviye sonrası doğal geçişte; boss sonrası yok; premium'da yok --- */
 const _fin=finish;finish=function(){const r=_fin.apply(this,arguments);
@@ -2563,11 +2573,11 @@ updateWallet();
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- konfeti motoru ---- */
 let fx=null,fc=null,P=[],raf=0,DPR=1;
-function fxSize(){DPR=Math.min(2,window.devicePixelRatio||1);fx.width=Math.round(innerWidth*DPR);fx.height=Math.round(innerHeight*DPR)}
+function fxSize(){DPR=Math.min(1.5,window.devicePixelRatio||1);const w=Math.round(innerWidth*DPR),h=Math.round(innerHeight*DPR);if(fx.width!==w)fx.width=w;if(fx.height!==h)fx.height=h}
 function fxInit(){if(fx)return;fx=document.createElement('canvas');fx.id='fxCanvas';document.body.appendChild(fx);fc=fx.getContext('2d');fxSize();addEventListener('resize',fxSize)}
 function loop(){
   fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);fc.scale(DPR,DPR);
-  P=P.filter(p=>p.life>0);
+  compact(P,p=>p.life>0);
   for(const p of P){
     if(p.ring){p.r+=9;p.life-=.05;fc.globalAlpha=Math.max(0,p.life);fc.strokeStyle='#F5BE4F';fc.lineWidth=4*p.life+1;fc.beginPath();fc.arc(p.x,p.y,p.r,0,6.283);fc.stroke();continue}
     p.vy+=p.g;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=p.d;
@@ -2591,7 +2601,7 @@ function celebrate(x,y,lv,kind){
     }
     if(lv>1&&!RM){P.push({ring:true,x,y,r:8,life:1});
       for(let i=0;i<26;i++)P.push({x:Math.random()*innerWidth,y:-10-Math.random()*60,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.08,r:3+Math.random()*3,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:1,d:.008+Math.random()*.006,shape:'r',e:'✨'})}
-    if(!raf)raf=requestAnimationFrame(loop);
+    if(P.length>180)P.splice(0,P.length-180);if(!raf)raf=requestAnimationFrame(loop);
   }catch(e){}
 }
 window.celebrate=celebrate;
