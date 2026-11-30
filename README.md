@@ -1,14 +1,14 @@
 
 # 🎯 Flag Shooter - Bubble Pop
 
-Developed by AKSU STUDIO.
+Developed by KIVOO.
 
 Flag Shooter is a colorful flag-themed bubble shooter game built with HTML5 and Capacitor for Android.
 
 ## Project Information
 
 - Game: Flag Shooter - Bubble Pop
-- Developer: Aksu Studio
+- Developer: KIVOO
 - Package ID: com.bubbloon.app
 - Version: 1.0.7
 - Platform: Android
@@ -67,4 +67,4 @@ The Android versionCode must be higher than the previously published version.
 
 ## Copyright
 
-© 2026 AKSU STUDIO. All rights reserved.
+© 2026 KIVOO. All rights reserved.

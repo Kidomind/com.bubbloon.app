@@ -153,31 +153,12 @@ header{background:linear-gradient(180deg,#ffffff16,#ffffff04);border-bottom:1px 
 #powers button{box-shadow:0 3px 0 #0005,0 6px 10px #0004,inset 0 1px 0 #ffffff30;transition:transform .1s,box-shadow .1s}
 #powers button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005,inset 0 1px 0 #ffffff30}
 
-/* ===== splash ===== */
-#splash{position:fixed;inset:0;z-index:300;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s ease,transform .8s ease;touch-action:none}
-#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
-#splash:before,#splash:after{content:'';position:absolute;inset:0;pointer-events:none}
-#splash:before{background:radial-gradient(42% 30% at 50% 46%,#ffffff22,#0000 72%);animation:spGlow 4s ease-in-out infinite}
-#splash:after{background-image:radial-gradient(#ffffff2e 1px,#0000 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000,#0000 62%);mask-image:radial-gradient(circle at 50% 46%,#000,#0000 62%);animation:spGrid 2s ease both}
-@keyframes spGlow{50%{opacity:.55;transform:scale(1.12)}}
-@keyframes spGrid{from{opacity:0}}
-.sp-name{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin-top:-6vh}
-.sp-name b{display:flex;gap:.1em;overflow:hidden;padding:.08em .1em .04em;font-weight:800;font-size:clamp(56px,18vw,92px);line-height:.95}
-.sp-name b i,.sp-name span i{display:inline-block;font-style:normal}
-.sp-name b i{animation:spRise .95s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.2s + var(--i)*.09s)}
-@keyframes spRise{from{transform:translateY(112%) rotate(6deg);opacity:0}}
-.sp-line{height:1px;width:0;margin:16px 0 14px;background:linear-gradient(90deg,#fff0,#fff,#fff0);box-shadow:0 0 14px #ffffff88;animation:spLine 1.3s cubic-bezier(.2,.8,.2,1) .9s forwards}
-@keyframes spLine{to{width:min(64vw,240px)}}
-.sp-name span{display:flex;gap:.55em;font-weight:500;font-size:clamp(14px,4.6vw,22px);color:#ffffffe6}
-.sp-name span i{animation:spFade .8s ease both;animation-delay:calc(1.1s + var(--i)*.08s)}
-@keyframes spFade{from{opacity:0;transform:translateY(6px)}}
-.sp-meta,.sp-bar{position:absolute;z-index:1;left:50%;transform:translateX(-50%);width:min(68%,260px)}
-.sp-meta{bottom:calc(env(safe-area-inset-bottom,0px) + 62px);display:flex;justify-content:space-between;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#ffffff99}
-.sp-pct{color:#fff;font-variant-numeric:tabular-nums}
-.sp-bar{bottom:calc(env(safe-area-inset-bottom,0px) + 44px);height:3px;border-radius:99px;background:#ffffff22}
-.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:#fff;box-shadow:0 0 12px 2px #ffffffaa}
-@media(prefers-reduced-motion:reduce){#splash:before,#splash:after,.sp-name b i,.sp-name span i,.sp-line{animation:none}.sp-line{width:min(64vw,240px)}}
-
+/* ===== KIVOO intro ===== */
+#splash{position:fixed;inset:0;z-index:300;background:#030303;color:white;display:grid;place-items:center;transition:opacity .55s;touch-action:none}
+#splash.out{opacity:0;pointer-events:none}.sp-name{position:relative;text-align:center;perspective:600px}.sp-name b{display:flex;gap:.06em;font:900 clamp(55px,17vw,100px)/1 system-ui,sans-serif;letter-spacing:.02em}.sp-name i{font-style:normal;animation:kivooIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.11s)}
+@keyframes kivooIn{from{opacity:0;transform:translateY(28px) rotateX(-65deg) scale(.85)}to{opacity:1;transform:none}}
+.sp-loader{position:absolute;left:50%;top:calc(100% + 32px);width:23px;height:23px;margin-left:-12px;border:2px solid #ffffff30;border-top-color:white;border-right-color:#ffffffb8;border-radius:50%;animation:kivooSpin .8s linear infinite}@keyframes kivooSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sp-name i,.sp-loader{animation:none}}
 /* ===== ads ===== */
 .home-ads{width:min(100%,380px);display:grid;grid-template-columns:1.7fr 1fr;gap:8px;flex:none}
 .na-card,.na-gift{border:1px solid #ffffff33;border-radius:16px;color:#fff;cursor:pointer;font:800 13px 'Baloo 2',system-ui,sans-serif;min-height:54px;box-shadow:0 4px 0 #0f1a2b99,0 8px 14px #0005,inset 0 1px 0 #ffffff40;transition:transform .12s}
@@ -516,8 +497,8 @@ header{background:linear-gradient(180deg,#235f98,#102b51)!important;border-botto
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Aksu Studio"><div class="sp-name"><b><i style="--i:0">A</i><i style="--i:1">K</i><i style="--i:2">S</i><i style="--i:3">U</i></b><div class="sp-line"></div><span><i style="--i:0">S</i><i style="--i:1">T</i><i style="--i:2">U</i><i style="--i:3">D</i><i style="--i:4">I</i><i style="--i:5">O</i></span></div><div class="sp-meta" aria-hidden="true"><span>LOADING</span><span class="sp-pct">0%</span></div><div class="sp-bar" aria-hidden="true"><i></i></div></div>
-<script>(function(){var e=document.getElementById("splash");if(!e)return;var f=e.querySelector(".sp-bar i"),n=e.querySelector(".sp-pct"),t0=performance.now(),D=2800,done=0;function out(){if(done)return;done=1;e.classList.add("out");setTimeout(function(){e.remove()},800)}function ez(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}function step(t){var x=Math.max(0,Math.min(1,(t-t0-300)/D)),p=ez(x);f.style.width=p*100+"%";n.textContent=Math.round(p*100)+"%";if(x<1)requestAnimationFrame(step);else setTimeout(out,380)}requestAnimationFrame(step);setTimeout(out,9000)})()</script>
+<div id="splash" role="status" aria-label="KIVOO"><div class="sp-name"><b><i style="--i:0">K</i><i style="--i:1">I</i><i style="--i:2">V</i><i style="--i:3">O</i><i style="--i:4">O</i></b><div class="sp-loader" aria-hidden="true"></div></div></div>
+<script>(function(){const e=document.getElementById("splash");setTimeout(()=>{e.classList.add("out");setTimeout(()=>e.remove(),550)},2400)})()</script>
 
 <div id="homeScreen" role="main" aria-label="Flag Shooter">
   <div class="home-bg" aria-hidden="true"><i style="--x:6%;--s:13px;--d:46s;--dl:-0s;--c:#ff6b8e"></i><i style="--x:18%;--s:16px;--d:28s;--dl:-3s;--c:#4da3ff"></i><i style="--x:30%;--s:11px;--d:62s;--dl:-6s;--c:#3ddc97"></i><i style="--x:44%;--s:18px;--d:20s;--dl:-1.5s;--c:#F5BE4F"></i><i style="--x:58%;--s:12px;--d:54s;--dl:-8s;--c:#90d8ed"></i><i style="--x:70%;--s:15px;--d:34s;--dl:-4.5s;--c:#ff9a4d"></i><i style="--x:82%;--s:10px;--d:66s;--dl:-2s;--c:#33d6e8"></i><i style="--x:92%;--s:14px;--d:24s;--dl:-7s;--c:#ff6b8e"></i><i style="--x:12%;--s:9px;--d:80s;--dl:-9s;--c:#F5BE4F"></i><i style="--x:76%;--s:12px;--d:86s;--dl:-5.5s;--c:#4da3ff"></i></div>
@@ -549,7 +530,7 @@ header{background:linear-gradient(180deg,#235f98,#102b51)!important;border-botto
   <div class="home-ads"><button class="na-card" id="homeNoAds"><b class="na-badge">NO ADS</b><span class="na-sub"></span></button><button class="na-gift" id="homeGift"><span>🎬</span><b></b></button></div>
   <div class="home-progress"><div class="home-progress-head"><span>Macera ilerlemesi</span><span id="homeLevelText">Seviye 1</span></div><div class="home-progress-track"><div class="home-progress-fill" id="homeProgressFill"></div></div></div>
   <button class="paw-chip" id="homePaw" type="button"><i aria-hidden="true">🐾</i><span id="homePawT"></span></button>
-  <div class="home-studio">Aksu Studio</div>
+  <div class="home-studio">KIVOO</div>
 </div>
 <header>
   <div><small>Skor</small><b id="score">0</b><small id="comboHud" style="display:none;color:#F5BE4F;font-weight:800;font-size:12px;margin-top:2px;text-shadow:0 0 10px #ff9b2f">🔥 COMBO ×1.0</small></div>
@@ -2326,7 +2307,7 @@ addEventListener('keydown',e=>{if(state!=='play')return;const k=e.key;if(k==='Ar
 applyLang();updateHome();$('homeScreen').classList.remove('hidden');$('ov').classList.add('hide');fit();requestAnimationFrame(t=>{last=t;loop(t)});
 </script>
 <script>
-/* ===== AKSU ADS (banner / interstitial / rewarded / remove-ads) ===== */
+/* ===== KIVOO ADS (banner / interstitial / rewarded / remove-ads) ===== */
 (function(){
 const ADS={
   testMode:false,            // KAPALI TEST: test reklamları. Yayına çıkarken false yap
@@ -2343,13 +2324,15 @@ const ADS={
   ids:{android:{b:'ca-app-pub-3467001631229747/3756217992',i:'ca-app-pub-3467001631229747/5480363203',rc:'ca-app-pub-3467001631229747/3021895836',ra:'ca-app-pub-3467001631229747/5884074925'},
        ios:{b:'ca-app-pub-3940256099942544/2934735716',i:'ca-app-pub-3940256099942544/4411468910',rc:'ca-app-pub-3940256099942544/1712485313',ra:'ca-app-pub-3940256099942544/1712485313'}}
 };
+I18N['Reklam izle: +{0} 💎']=['Watch ad: +{0} 💎','شاهد إعلانًا: +{0} 💎','広告を見る：+{0} 💎','看广告：+{0} 💎','विज्ञापन देखें: +{0} 💎','Ver anuncio: +{0} 💎','Anzeige ansehen: +{0} 💎','Voir une pub : +{0} 💎','Ver anúncio: +{0} 💎','광고 보기: +{0} 💎'];
+I18N['Reklamsız elmas: +{0} 💎']=['Ad-free gems: +{0} 💎'];
 const EN={'Reklamları kaldır':'Remove ads','Reklamsız':'Ad-free','Bedava 💎':'Free 💎','Satın alımı geri yükle':'Restore purchase','Tek seferlik satın alım':'One-time purchase','Alt banner reklamı yok':'No bottom banner','Zorunlu video reklam yok':'No forced video ads','Ödül bonusları reklamsız, anında verilir':'Reward bonuses are instant, no ads','Teşekkürler! Reklamlar kaldırıldı.':'Thank you! Ads removed.','Reklam bitmesine {0} sn':'Ad ends in {0}s','Ödül hazır!':'Reward ready!','Reklam bitti':'Ad finished','Ödülü al':'Claim reward','Kapat':'Close','Reklam (TEST)':'Ad (TEST)','Reklam yüklenemedi':'Ad could not load','🎬 Reklam izle: +1 can':'🎬 Watch ad: +1 life','🎬 Reklam izle: +{0} 🪙':'🎬 Watch ad: +{0} 🪙','🎁 Reklamsız bonus: +{0} 🪙':'🎁 Ad-free bonus: +{0} 🪙','Alındı ✓':'Claimed ✓','Satın alma şu an kullanılamıyor':'Purchase unavailable right now','Satın alım bulunamadı':'No purchase found','Geri yüklendi!':'Restored!'};
 for(const k in EN)if(!I18N[k])I18N[k]=[EN[k]];
 const T=(k,...a)=>TT(k,...a),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 let noAds=ls('balon-noads')==='1',cnt=0; // eski reklam sayacını sıfırla
 const CAP=window.Capacitor,AM=CAP&&CAP.Plugins&&CAP.Plugins.AdMob,PF=CAP&&CAP.getPlatform?CAP.getPlatform():'web',ID=(ADS.useTestIds?ADS.test:ADS.ids)[PF]||(ADS.useTestIds?ADS.test:ADS.ids).android,native=!!AM&&PF!=='web';
 const DBG=e=>' ['+((e&&(e.message||e.code))||JSON.stringify(e))+']';
-const ready=native?AM.initialize({initializeForTesting:ADS.testMode}).catch(e=>{toast('AdMob init'+DBG(e))}):Promise.resolve();
+const ready=native?AM.initialize({initializeForTesting:ADS.testMode,tagForChildDirectedTreatment:true,maxAdContentRating:"General"}).catch(e=>{toast('AdMob init'+DBG(e))}):Promise.resolve();
 function toast(m){let e=document.getElementById('naToast');if(!e){e=document.createElement('div');e.id='naToast';document.body.appendChild(e)}e.textContent=m;e.style.display='';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
 function sim(kind,cb){const o=document.createElement('div');o.id='adFull';let n=kind==='r'?5:3;
   o.innerHTML=`<div class="af-box"><small>${T('Reklam (TEST)')}</small><div class="af-t">${T('Reklam bitmesine {0} sn',n)}</div><button disabled>${kind==='r'?T('Ödülü al'):T('Kapat')}</button>${kind==='r'?'<button class="sec">✕</button>':''}</div>`;
@@ -2363,26 +2346,26 @@ let pre=null,preOK=false,preFailAt=0;
 function preloadInterstitial(){if(noAds||!native||pre||adBusy||cnt<ADS.every-1||Date.now()-preFailAt<60000)return;
   preOK=false;pre=ready.then(()=>AM.prepareInterstitial({adId:ID.i,isTesting:ADS.testMode})).then(()=>{preOK=true;return true}).catch(e=>{pre=null;preOK=false;preFailAt=Date.now();if(ADS.testMode)toast('Reklam yukleme'+DBG(e));return false})}
 /* Tüm kurallar birlikte sağlanmalı; sağlanmazsa fırsat sessizce kaybolur (biriktirilmez/telafi edilmez) */
-function interstitialAllowed(){const n=Date.now();return !noAds&&!adBusy&&!adWait&&state!=='play'&&(lives>0||ringMode)&&cnt>=ADS.every}
+function interstitialAllowed(){const n=Date.now();return !noAds&&!adBusy&&!adWait&&state==='won'&&lives>0&&cnt>=ADS.every&&n-t0>=ADS.firstMs&&n-lastInter>=ADS.cooldownMs&&n-lastRew>=ADS.afterRewardMs}
 function showInterstitial(done){
   if(noAds)return done(false);
   let fin=false,tm=0,sawHidden=false;const hs=[];
   const vis=()=>{if(document.hidden)sawHidden=true;else if(sawHidden)go()};
   const go=()=>{if(fin)return;fin=true;adBusy=false;clearTimeout(tm);document.removeEventListener('visibilitychange',vis);hs.forEach(h=>Promise.resolve(h).then(x=>x&&x.remove&&x.remove()).catch(()=>{}));lastInter=Date.now();done(true)};
-  if(!native){adBusy=true;return sim('i',go)}
+  if(!native){return done(false)}
   if(!pre||!preOK){preloadInterstitial();return done(false)}      // reklam hazır değil: oyunu bekletme
   adBusy=true;pre=null;preOK=false;
   try{['onAdDismissed','interstitialAdDismissed','onAdFailedToShow','interstitialAdFailedToShow'].forEach(n=>{try{hs.push(AM.addListener(n,go))}catch(e){}})}catch(e){}
   document.addEventListener('visibilitychange',vis);tm=setTimeout(go,ADS.maxWaitMs);
   AM.showInterstitial().catch(e=>{if(ADS.testMode)toast('Reklam'+DBG(e));if(fin)return;fin=true;adBusy=false;clearTimeout(tm);document.removeEventListener('visibilitychange',vis);hs.forEach(h=>Promise.resolve(h).then(x=>x&&x.remove&&x.remove()).catch(()=>{}));done(false)});
 }
-setInterval(()=>{if(!document.hidden&&level>50&&level%5===0) {cnt=ADS.every;preloadInterstitial()}},30000);
+
 /* Ödüllü: isteğe bağlı; ödül yalnızca doğrulanmış tamamlanmada (bir kez) verilir */
 function showRewarded(ok,kind){if(noAds)return ok();
   if(adBusy)return;adBusy=true;let done=false,shownR=false;
   const end=g=>{if(done)return;done=true;adBusy=false;if(shownR||g)lastRew=Date.now();if(g)ok()};
   if(native)ready.then(()=>to(AM.prepareRewardVideoAd({adId:ID[kind||'ra'],isTesting:ADS.testMode}),15000)).then(()=>{shownR=true;return AM.showRewardVideoAd()}).then(r=>{if(r)end(true);else{end(false);toast(T('Reklam yüklenemedi'))}}).catch(e=>{end(false);toast(T('Reklam yüklenemedi')+DBG(e))});
-  else sim('r',g=>end(!!g))}
+  else if(ADS.testMode)sim('r',g=>end(!!g));else{end(false);toast(T('Reklam yüklenemedi'))}}
 window.AksuAds={showInterstitial,showRewarded,get noAds(){return noAds}};
 /* --- Banner: only while actively playing a level --- */
 const bn=document.createElement('div');bn.id='adBanner';bn.setAttribute('aria-hidden','true');document.body.appendChild(bn);
@@ -2413,7 +2396,7 @@ window.bannerSpace=bannerSpace;
 function banner(){
   const want=!noAds&&!document.hidden&&state==='play'&&$('homeScreen').classList.contains('hidden');
   // Gameplay only; never on home, map, modal panels, or result cards.
-  const show=want&&!$('panel').classList.contains('show')&&$('res').classList.contains('hide')&&$('ov').classList.contains('hide');
+  const show=want&&!adBusy&&!adWait&&!$('panel').classList.contains('show')&&$('res').classList.contains('hide')&&$('ov').classList.contains('hide');
   if(bannerSpace())fit();
   if(show===bannerWanted)return;
   bannerWanted=show;
@@ -2430,7 +2413,7 @@ const _fin=finish;finish=function(){const r=_fin.apply(this,arguments);
   ls('balon-adcount',cnt);
   if(pendingAd)preloadInterstitial();
   return r};
-const _sl=startLevel;startLevel=function(l){if(adWait)return;const want=pendingAd;pendingAd=false;
+const _sl=startLevel;startLevel=function(l){if(adWait)return;const want=pendingAd&&Number(l)===level+1;pendingAd=false;
   if(want&&interstitialAllowed()){adWait=true;showInterstitial(shown=>{adWait=false;if(shown){cnt=0;ls('balon-adcount',0)}_sl(l)});return}
   return _sl(l)};
 /* --- ödüllü: can paneli + seviye sonu --- */
@@ -2502,7 +2485,7 @@ function panel(open){let p=document.getElementById('naPanel');if(!p){if(!open)re
   const q=i=>p.querySelector(i);q('#naClose').onclick=()=>p.remove();if(!noAds){q('#naBuy').onclick=buy;q('#naRestore').onclick=restore}}
 /* --- ana ekran kartı + bedava elmas --- */
 function render(){const c=$('homeNoAds'),g=$('homeGift');if(!c)return;c.classList.toggle('done',noAds);{const nb=c.querySelector('.na-badge'),nt=T('NO ADS');nb.textContent=nt;nb.style.fontSize=nt.length>12?'13px':nt.length>8?'15px':'';nb.style.letterSpacing=nt.length>8?'1px':''}c.querySelector('.na-sub').textContent=noAds?T('Reklamsız')+' ✓':T('Reklamları kaldır')+' · '+ADS.price;
-  const left=ADS.giftCooldownMs-(Date.now()-(+ls('balon-gift')||0)),rdy=left<=0;g.disabled=!rdy;g.querySelector('b').textContent=rdy?T('Bedava 💎')+' +'+ECON.gift.gems:'⏳ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')}
+  const left=ADS.giftCooldownMs-(Date.now()-(+ls('balon-gift')||0)),rdy=left<=0;g.disabled=!rdy;g.querySelector('b').textContent=rdy?T(noAds?'Reklamsız elmas: +{0} 💎':'Reklam izle: +{0} 💎',ECON.gift.gems):'⏳ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')}
 $('homeNoAds').onclick=()=>panel(true);
 $('homeGift').onclick=()=>showRewarded(()=>{gems+=ECON.gift.gems;saveEconomy();ls('balon-gift',Date.now());updateHome();render();if(window.celebrate)celebrate(innerWidth/2,innerHeight*.55,2,'gem')},'ra');
 const _al=applyLang;applyLang=function(){_al.apply(this,arguments);render()};render();setInterval(()=>{if(!document.hidden&&homeVisible())render()},1000);
@@ -2557,7 +2540,7 @@ const SV='<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9
 showResult=function(d){
  const r=$('res');if(!r||state!=='won')return;
  const boss=d.level%10===0,nextBoss=(d.level+1)%10===0,gold=(d.gold||0)+lvX.gold,gems=lvX.gems,bonus=Math.max(0,d.gold||0);
- r.innerHTML=`<div class="rs-card"><div class="rs-head"><span class="rs-ico">${boss?'👑':'🏆'}</span><h2>${boss?TT('Boss yenildi!'):TT('Seviye {0} tamam!',d.level)}</h2></div><div class="rs-stars" aria-label="${d.stars}/3">${SV+SV+SV}</div>${d.newBest?'<div class="rs-badge">🏆 '+TT('Yeni rekor!')+'</div>':''}<div class="rs-stats"><div><small>${TT('Skor')}</small><b id="rScore">0</b></div><div class="g"><small>🪙 ${TT('Altın')}</small><b id="rGold">${gold>0?'+0':'—'}</b></div>${gems>0?`<div class="g"><small>💎 ${TT('Elmas')}</small><b>+${gems}</b></div>`:''}</div><p class="rs-tip">${d.stars<3?TT('★★★ için en fazla {0} atışta bitir (sen {1} attın).',d.three||0,d.shots):TT('Mükemmel! En yüksek yıldızı aldın.')}</p><button class="rs-next" id="rNext">${nextBoss?TT('Boss savaşı ▶'):TT('Sonraki seviye ▶')}</button><div class="rs-sub"><button id="rAgain">↻ ${TT('Tekrar oyna')}</button><button id="rMap">🗺️ ${TT('Harita')}</button></div>${bonus>0?`<button class="rs-ad" id="rAd">🎬 ${L2('Reklam izle: +'+bonus+' altın','Watch ad: +'+bonus+' coins')}</button>`:''}</div>`;
+ r.innerHTML=`<div class="rs-card"><div class="rs-head"><span class="rs-ico">${boss?'👑':'🏆'}</span><h2>${boss?TT('Boss yenildi!'):TT('Seviye {0} tamam!',d.level)}</h2></div><div class="rs-stars" aria-label="${d.stars}/3">${SV+SV+SV}</div>${d.newBest?'<div class="rs-badge">🏆 '+TT('Yeni rekor!')+'</div>':''}<div class="rs-stats"><div><small>${TT('Skor')}</small><b id="rScore">0</b></div><div class="g"><small>🪙 ${TT('Altın')}</small><b id="rGold">${gold>0?'+0':'—'}</b></div>${gems>0?`<div class="g"><small>💎 ${TT('Elmas')}</small><b>+${gems}</b></div>`:''}</div><p class="rs-tip">${d.stars<3?TT('★★★ için en fazla {0} atışta bitir (sen {1} attın).',d.three||0,d.shots):TT('Mükemmel! En yüksek yıldızı aldın.')}</p><button class="rs-next" id="rNext">${nextBoss?TT('Boss savaşı ▶'):TT('Sonraki seviye ▶')}</button><div class="rs-sub"><button id="rAgain">↻ ${TT('Tekrar oyna')}</button><button id="rMap">🗺️ ${TT('Harita')}</button></div>${bonus>0?`<button class="rs-ad" id="rAd">${TT(window.AksuAds.noAds?'🎁 Reklamsız bonus: +{0} 🪙':'🎬 Reklam izle: +{0} 🪙',bonus)}</button>`:''}</div>`;
  r.classList.remove('hide');
  let used=false;const once=f=>()=>{if(used)return;used=true;f()};
  $('rNext').onclick=once(()=>{hideResult();startLevel(Math.min(100000,d.level+1))});
