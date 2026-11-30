@@ -31,6 +31,6 @@ Nişan al. Ateş et. Eşleştir. Patlat!
 
 Flag Shooter - Bubble Pop'u hemen indir ve maceraya başla!
 
-Geliştirici: AKSU STUDIO
+Geliştirici: KIVOO
 
-© 2026 AKSU STUDIO. Tüm hakları saklıdır.
+© 2026 KIVOO. Tüm hakları saklıdır.
